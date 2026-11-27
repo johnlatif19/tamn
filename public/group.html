@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Group — TAMN</title>
+  <link rel="icon" href="/assets/images/logo.webp" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body data-page="group" class="app-page auth-required">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/images/logo.webp" alt="TAMN logo" class="brand-logo" />
+        <span class="brand-name">TAMN</span>
+      </a>
+      <nav class="main-nav">
+        <a href="/groups">My Groups</a>
+        <a href="/create">Create</a>
+        <a href="/join">Join</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme"><span class="theme-icon">◐</span></button>
+        <a class="btn btn-ghost" href="#" id="logoutBtn">Log out</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div class="container">
+      <div class="alert alert-error" id="groupError" hidden></div>
+      <div id="groupLoading" class="loading-state"><span class="spinner"></span> Loading group…</div>
+
+      <div id="groupContent" hidden>
+        <section class="group-header card">
+          <div class="group-header-top">
+            <div>
+              <h1 id="groupTitle">—</h1>
+              <p class="muted" id="groupMeta">—</p>
+            </div>
+            <div class="group-header-actions">
+              <button class="btn btn-outline" id="editGroupBtn" type="button" hidden>Edit group</button>
+              <button class="btn btn-danger-ghost" id="leaveGroupBtn" type="button">Leave group</button>
+            </div>
+          </div>
+
+          <div class="invite-row">
+            <div class="invite-block compact">
+              <span class="invite-label">Invitation code</span>
+              <div class="invite-value" id="inviteCode">——————</div>
+              <button class="btn btn-outline btn-sm" id="copyCodeBtn" type="button">Copy Code</button>
+            </div>
+            <div class="invite-block compact">
+              <span class="invite-label">Invitation link</span>
+              <div class="invite-value invite-link" id="inviteLink">—</div>
+              <button class="btn btn-outline btn-sm" id="copyLinkBtn" type="button">Copy Invitation Link</button>
+            </div>
+          </div>
+
+          <div class="safe-banner" id="mySafeBanner">
+            <div>
+              <strong>Your status:</strong>
+              <span id="myStatus">Awaiting confirmation</span>
+              <span class="muted" id="myStatusTime"></span>
+            </div>
+            <div class="safe-actions">
+              <button class="btn btn-mint btn-lg" id="imSafeBtn" type="button">I'm Safe</button>
+              <button class="btn btn-outline" id="editMyStatusBtn" type="button">Edit</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card profile-card">
+          <div class="card-head-row">
+            <h2>My profile</h2>
+            <button class="btn btn-outline btn-sm" id="toggleProfileBtn" type="button">Edit profile</button>
+          </div>
+          <div id="profileSummary" class="profile-summary"></div>
+          <form id="profileForm" class="profile-form" hidden novalidate>
+            <div class="grid grid-2">
+              <div class="field">
+                <label for="pFullName">Full name</label>
+                <input type="text" id="pFullName" name="fullName" maxlength="80" required />
+              </div>
+              <div class="field">
+                <label for="pAge">Age</label>
+                <input type="number" id="pAge" name="age" min="0" max="120" />
+              </div>
+              <div class="field">
+                <label for="pPhone">Phone number</label>
+                <input type="tel" id="pPhone" name="phone" maxlength="30" />
+              </div>
+              <div class="field">
+                <label for="pBlood">Blood type</label>
+                <select id="pBlood" name="bloodType">
+                  <option value="">Prefer not to say</option>
+                  <option>A+</option><option>A-</option>
+                  <option>B+</option><option>B-</option>
+                  <option>AB+</option><option>AB-</option>
+                  <option>O+</option><option>O-</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label>Do you have a medical condition?</label>
+              <div class="radio-row">
+                <label class="radio"><input type="radio" name="hasCondition" value="no" checked /> No</label>
+                <label class="radio"><input type="radio" name="hasCondition" value="yes" /> Yes</label>
+              </div>
+            </div>
+            <div id="medicalFields" hidden>
+              <div class="field">
+                <label for="pCondition">Medical condition details</label>
+                <textarea id="pCondition" name="conditionDetails" rows="3" maxlength="500"></textarea>
+              </div>
+              <div class="field">
+                <label for="pMedication">Current medication</label>
+                <textarea id="pMedication" name="medication" rows="3" maxlength="500"></textarea>
+              </div>
+            </div>
+            <div class="alert alert-error" id="profileError" hidden></div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit" id="profileSubmit">Save profile</button>
+              <button class="btn btn-ghost" type="button" id="cancelProfileBtn">Cancel</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card members-card">
+          <div class="card-head-row">
+            <h2>Members</h2>
+            <span class="muted" id="membersCount"></span>
+          </div>
+          <ul class="member-list" id="memberList"></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal" id="editGroupModal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card card">
+      <h2>Edit group</h2>
+      <form id="editGroupForm" novalidate>
+        <div class="field">
+          <label for="egName">Group name</label>
+          <input type="text" id="egName" name="name" maxlength="60" required />
+        </div>
+        <div class="field">
+          <label for="egExpected">Expected members</label>
+          <input type="number" id="egExpected" name="expectedMembers" min="1" max="500" required />
+        </div>
+        <div class="alert alert-error" id="editGroupError" hidden></div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit" id="editGroupSubmit">Save changes</button>
+          <button class="btn btn-ghost" type="button" data-close-modal>Cancel</button>
+        </div>
+      </form>
+      <hr class="divider-line" />
+      <div class="danger-zone">
+        <p class="muted">Regenerate invitation code? The old code and link will stop working.</p>
+        <button class="btn btn-outline" id="regenCodeBtn" type="button">Generate new code</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/auth.js"></script>
+  <script src="/assets/js/groups.js"></script>
+</body>
+</html>

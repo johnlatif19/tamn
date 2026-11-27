@@ -1,0 +1,21 @@
+{
+  "name": "tamn",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TAMN — emergency check-in and safety platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": "20.x"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.6",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "firebase-admin": "^12.4.0"
+  }
+}

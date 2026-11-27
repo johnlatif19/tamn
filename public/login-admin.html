@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Login — TAMN</title>
+  <link rel="icon" href="/assets/images/logo.webp" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body data-page="admin-login" class="auth-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/images/logo.webp" alt="TAMN logo" class="brand-logo" />
+        <span class="brand-name">TAMN</span>
+      </a>
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme"><span class="theme-icon">◐</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-card card">
+      <h1>Admin access</h1>
+      <p class="muted">Restricted area. Authorized personnel only.</p>
+
+      <form id="adminLoginForm" novalidate>
+        <div class="field">
+          <label for="adminUsername">Username</label>
+          <input type="text" id="adminUsername" name="username" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label for="adminPassword">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="adminPassword" name="password" autocomplete="current-password" required />
+            <button type="button" class="pw-toggle" data-target="adminPassword" aria-label="Show password">Show</button>
+          </div>
+        </div>
+        <div class="alert alert-error" id="adminLoginError" hidden></div>
+        <button class="btn btn-primary btn-block" type="submit" id="adminLoginSubmit">Sign in</button>
+      </form>
+    </div>
+  </main>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/admin.js"></script>
+</body>
+</html>

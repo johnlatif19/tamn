@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join a Group — TAMN</title>
+  <link rel="icon" href="/assets/images/logo.webp" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body data-page="join" class="app-page auth-required">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/images/logo.webp" alt="TAMN logo" class="brand-logo" />
+        <span class="brand-name">TAMN</span>
+      </a>
+      <nav class="main-nav">
+        <a href="/groups">My Groups</a>
+        <a href="/create">Create</a>
+        <a href="/join" class="active">Join</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme"><span class="theme-icon">◐</span></button>
+        <a class="btn btn-ghost" href="#" id="logoutBtn">Log out</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div class="container narrow">
+      <div class="page-head">
+        <h1>Join a group</h1>
+        <p class="muted">Use an invitation code or open a shared invitation link.</p>
+      </div>
+
+      <div class="card form-card">
+        <h2 class="card-title">Method 1 — Invitation code</h2>
+        <form id="joinCodeForm" novalidate>
+          <div class="field">
+            <label for="joinCode">Six-character code</label>
+            <input type="text" id="joinCode" name="code" maxlength="6" minlength="6" placeholder="ABC123" autocomplete="off" required />
+          </div>
+          <div class="field">
+            <label for="joinName">Your name in this group</label>
+            <input type="text" id="joinName" name="name" maxlength="60" required />
+          </div>
+          <div class="alert alert-error" id="joinCodeError" hidden></div>
+          <button class="btn btn-primary btn-block" type="submit" id="joinCodeSubmit">Join group</button>
+        </form>
+      </div>
+
+      <div class="card form-card" id="linkSection">
+        <h2 class="card-title">Method 2 — Invitation link</h2>
+        <p class="muted" id="linkHint">Open a shared invitation link to join automatically. If you received a link, it is already loaded below.</p>
+        <form id="joinLinkForm" novalidate hidden>
+          <div class="field">
+            <label for="linkCode">Invitation code from link</label>
+            <input type="text" id="linkCode" name="code" maxlength="6" readonly />
+          </div>
+          <div class="field">
+            <label for="linkName">Your name in this group</label>
+            <input type="text" id="linkName" name="name" maxlength="60" required />
+          </div>
+          <div class="alert alert-error" id="joinLinkError" hidden></div>
+          <button class="btn btn-primary btn-block" type="submit" id="joinLinkSubmit">Join group</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/auth.js"></script>
+  <script src="/assets/js/groups.js"></script>
+</body>
+</html>

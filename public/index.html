@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TAMN — reassure the people you love that you are safe during emergencies." />
+  <title>TAMN — Emergency Check-in & Safety</title>
+  <link rel="icon" href="/assets/images/logo.webp" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/images/logo.webp" alt="TAMN logo" class="brand-logo" />
+        <span class="brand-name">TAMN</span>
+      </a>
+      <nav class="main-nav" id="mainNav">
+        <a href="/">Home</a>
+        <a href="/#how">How it works</a>
+        <a href="/#emergency">Emergency</a>
+        <a href="/groups" data-auth-only hidden>My Groups</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">
+          <span class="theme-icon">◐</span>
+        </button>
+        <a class="btn btn-ghost" href="/login" data-guest-only>Log in</a>
+        <a class="btn btn-primary" href="/signup" data-guest-only>Sign up</a>
+        <a class="btn btn-ghost" href="#" id="logoutBtn" data-auth-only hidden>Log out</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="pill">Emergency check-in platform</span>
+          <h1>Reassure the people you love when it matters most.</h1>
+          <p class="tagline" lang="ar" dir="rtl">في وقت الخطر، طمّن اللي بتحبهم إنك بخير.</p>
+          <p class="lead">
+            TAMN helps families, friends, and trusted groups confirm their safety during fires,
+            accidents, and disasters — instantly and privately.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="/create">Create a Group</a>
+            <a class="btn btn-outline btn-lg" href="/join">Join a Group</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="mock-card">
+            <div class="mock-card-header">
+              <img src="/assets/images/logo.webp" alt="" class="mock-logo" />
+              <span>Family Circle</span>
+            </div>
+            <ul class="mock-list">
+              <li><span class="dot safe"></span> Sara — Safe · 2 min ago</li>
+              <li><span class="dot safe"></span> Omar — Safe · 5 min ago</li>
+              <li><span class="dot pending"></span> Lina — Awaiting</li>
+            </ul>
+            <button class="btn btn-mint btn-block" type="button" disabled>I'm Safe</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container">
+        <h2 class="section-title">How TAMN works</h2>
+        <p class="section-sub">Three simple steps to keep your circle informed.</p>
+        <div class="grid grid-3">
+          <article class="card step">
+            <span class="step-num">1</span>
+            <h3>Create a group</h3>
+            <p>Set up a private group for your family or trusted circle in seconds.</p>
+          </article>
+          <article class="card step">
+            <span class="step-num">2</span>
+            <h3>Invite members</h3>
+            <p>Share a six-character code or a private invitation link.</p>
+          </article>
+          <article class="card step">
+            <span class="step-num">3</span>
+            <h3>Confirm safety</h3>
+            <p>Tap “I'm Safe” and everyone sees your status in real time.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="emergency">
+      <div class="container">
+        <h2 class="section-title">Emergency numbers</h2>
+        <p class="section-sub">In a real emergency, contact emergency services directly first.</p>
+        <div class="grid grid-5 emergency-grid">
+          <a class="card emergency-card" href="tel:180"><span class="emg-label">Fire Department</span><span class="emg-number">180</span></a>
+          <a class="card emergency-card" href="tel:123"><span class="emg-label">Ambulance</span><span class="emg-number">123</span></a>
+          <a class="card emergency-card" href="tel:122"><span class="emg-label">Police</span><span class="emg-number">122</span></a>
+          <a class="card emergency-card" href="tel:121"><span class="emg-label">Electricity Emergency</span><span class="emg-number">121</span></a>
+          <a class="card emergency-card" href="tel:129"><span class="emg-label">Gas Emergency</span><span class="emg-number">129</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/images/logo.webp" alt="TAMN logo" class="brand-logo" />
+        <span class="brand-name">TAMN</span>
+        <p>Private emergency check-ins for the people who matter.</p>
+      </div>
+      <nav class="footer-nav">
+        <a href="/">Home</a>
+        <a href="/create">Create a Group</a>
+        <a href="/join">Join a Group</a>
+        <a href="/login">Log in</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year"></span> TAMN. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/auth.js"></script>
+</body>
+</html>

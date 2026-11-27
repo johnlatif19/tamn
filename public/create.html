@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create a Group — TAMN</title>
+  <link rel="icon" href="/assets/images/logo.webp" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body data-page="create" class="app-page auth-required">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/images/logo.webp" alt="TAMN logo" class="brand-logo" />
+        <span class="brand-name">TAMN</span>
+      </a>
+      <nav class="main-nav">
+        <a href="/groups">My Groups</a>
+        <a href="/create" class="active">Create</a>
+        <a href="/join">Join</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme"><span class="theme-icon">◐</span></button>
+        <a class="btn btn-ghost" href="#" id="logoutBtn">Log out</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div class="container narrow">
+      <div class="page-head">
+        <h1>Create a group</h1>
+        <p class="muted">Give your circle a name and tell us how many people you expect.</p>
+      </div>
+
+      <form id="createGroupForm" class="card form-card" novalidate>
+        <div class="field">
+          <label for="groupName">Group name</label>
+          <input type="text" id="groupName" name="name" maxlength="60" required />
+        </div>
+        <div class="field">
+          <label for="expectedMembers">Expected members</label>
+          <input type="number" id="expectedMembers" name="expectedMembers" min="1" max="500" value="5" required />
+          <small class="hint">You can change this later.</small>
+        </div>
+        <div class="alert alert-error" id="createError" hidden></div>
+        <button class="btn btn-primary btn-block" type="submit" id="createSubmit">Create group</button>
+      </form>
+
+      <section class="card result-card" id="createdResult" hidden>
+        <h2>Your group is ready</h2>
+        <p class="muted">Share this code or link with the people you trust.</p>
+        <div class="invite-block">
+          <span class="invite-label">Invitation code</span>
+          <div class="invite-value" id="inviteCode">——————</div>
+          <button class="btn btn-outline btn-sm" id="copyCodeBtn" type="button">Copy Code</button>
+        </div>
+        <div class="invite-block">
+          <span class="invite-label">Invitation link</span>
+          <div class="invite-value invite-link" id="inviteLink">—</div>
+          <button class="btn btn-outline btn-sm" id="copyLinkBtn" type="button">Copy Invitation Link</button>
+        </div>
+        <a class="btn btn-primary btn-block" id="goToGroupBtn" href="#">Open group</a>
+      </section>
+    </div>
+  </main>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/auth.js"></script>
+  <script src="/assets/js/groups.js"></script>
+</body>
+</html>
