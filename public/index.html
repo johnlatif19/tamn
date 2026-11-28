@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="TAMN — reassure the people you love that you are safe during emergencies." />
-  <title>TAMN — Emergency Check-in & Safety</title>
+  <meta name="description" content="TAMN — طمّن من تحب أنك بخير في أوقات الطوارئ." />
+  <title data-i18n="home.title">TAMN — طمّن من تحب</title>
   <link rel="icon" href="/assets/images/logo.webp" />
   <link rel="stylesheet" href="/assets/css/style.css" />
 </head>
@@ -12,23 +12,24 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/">
-        <img src="/assets/images/logo.webp" alt="TAMN logo" class="brand-logo" />
+        <img src="/assets/images/logo.webp" alt="TAMN" class="brand-logo" />
         <span class="brand-name">TAMN</span>
       </a>
       <nav class="main-nav" id="mainNav">
-        <a href="/">Home</a>
-        <a href="/#how">How it works</a>
-        <a href="/#emergency">Emergency</a>
-        <a href="/groups" data-auth-only>My Groups</a>
+        <a href="/" data-i18n="nav.home">الرئيسية</a>
+        <a href="/#how" data-i18n="nav.how">كيف يعمل</a>
+        <a href="/#emergency" data-i18n="nav.emergency">أرقام الطوارئ</a>
+        <a href="/groups" data-auth-only data-i18n="nav.groups">مجموعاتي</a>
       </nav>
       <div class="header-actions">
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">
+        <button class="lang-toggle" id="langToggle" type="button" aria-label="تغيير اللغة">EN</button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="تبديل الوضع">
           <span class="theme-icon">◐</span>
         </button>
-        <a class="btn btn-ghost" href="/login" data-guest-only>Log in</a>
-        <a class="btn btn-primary" href="/signup" data-guest-only>Sign up</a>
-        <a class="btn btn-ghost" href="#" id="logoutBtn" data-auth-only>Log out</a>
-        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menu">☰</button>
+        <a class="btn btn-ghost" href="/login" data-guest-only data-i18n="nav.login">تسجيل الدخول</a>
+        <a class="btn btn-primary" href="/signup" data-guest-only data-i18n="nav.signup">إنشاء حساب</a>
+        <a class="btn btn-ghost" href="#" id="logoutBtn" data-auth-only data-i18n="nav.logout">تسجيل الخروج</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="القائمة">☰</button>
       </div>
     </div>
   </header>
@@ -37,30 +38,30 @@
     <section class="hero">
       <div class="container hero-inner">
         <div class="hero-copy">
-          <span class="pill">Emergency check-in platform</span>
-          <h1>Reassure the people you love when it matters most.</h1>
-          <p class="tagline" lang="ar" dir="rtl">في وقت الخطر، طمّن اللي بتحبهم إنك بخير.</p>
-          <p class="lead">
-            TAMN helps families, friends, and trusted groups confirm their safety during fires,
-            accidents, and disasters — instantly and privately.
+          <span class="pill" data-i18n="home.pill">منصة طمأنة في الطوارئ</span>
+          <h1 data-i18n="home.headline">طمّن من تحب أنك بخير عندما يهم الأمر حقًا.</h1>
+          <p class="tagline" data-i18n="home.tagline">في وقت الخطر، طمّن اللي بتحبهم إنك بخير.</p>
+          <p class="lead" data-i18n="home.lead">
+            تساعد TAMN العائلات والأصدقاء والمجموعات الموثوقة على تأكيد سلامتهم
+            أثناء الحرائق والحوادث والكوارث — فورًا وبخصوصية.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary btn-lg" href="/create">Create a Group</a>
-            <a class="btn btn-outline btn-lg" href="/join">Join a Group</a>
+            <a class="btn btn-primary btn-lg" href="/create" data-i18n="home.createCta">إنشاء مجموعة</a>
+            <a class="btn btn-outline btn-lg" href="/join" data-i18n="home.joinCta">الانضمام لمجموعة</a>
           </div>
         </div>
         <div class="hero-visual">
           <div class="mock-card">
             <div class="mock-card-header">
               <img src="/assets/images/logo.webp" alt="" class="mock-logo" />
-              <span>Family Circle</span>
+              <span data-i18n="home.mockTitle">دائرة العائلة</span>
             </div>
             <ul class="mock-list">
-              <li><span class="dot safe"></span> Sara — Safe · 2 min ago</li>
-              <li><span class="dot safe"></span> Omar — Safe · 5 min ago</li>
-              <li><span class="dot pending"></span> Lina — Awaiting</li>
+              <li><span class="dot safe"></span> <span data-i18n="home.mockSara">سارة — بخير · منذ دقيقتين</span></li>
+              <li><span class="dot safe"></span> <span data-i18n="home.mockOmar">عمر — بخير · منذ 5 دقائق</span></li>
+              <li><span class="dot pending"></span> <span data-i18n="home.mockLina">لينا — بانتظار التأكيد</span></li>
             </ul>
-            <button class="btn btn-mint btn-block" type="button" disabled>I'm Safe</button>
+            <button class="btn btn-mint btn-block" type="button" disabled data-i18n="home.mockButton">أنا بخير</button>
           </div>
         </div>
       </div>
@@ -68,23 +69,23 @@
 
     <section class="section" id="how">
       <div class="container">
-        <h2 class="section-title">How TAMN works</h2>
-        <p class="section-sub">Three simple steps to keep your circle informed.</p>
+        <h2 class="section-title" data-i18n="home.howTitle">كيف تعمل TAMN</h2>
+        <p class="section-sub" data-i18n="home.howSub">ثلاث خطوات بسيطة لإبقاء دائرتك على اطلاع.</p>
         <div class="grid grid-3">
           <article class="card step">
             <span class="step-num">1</span>
-            <h3>Create a group</h3>
-            <p>Set up a private group for your family or trusted circle in seconds.</p>
+            <h3 data-i18n="home.step1Title">أنشئ مجموعة</h3>
+            <p data-i18n="home.step1Text">أنشئ مجموعة خاصة لعائلتك أو دائرتك الموثوقة في ثوانٍ.</p>
           </article>
           <article class="card step">
             <span class="step-num">2</span>
-            <h3>Invite members</h3>
-            <p>Share a six-character code or a private invitation link.</p>
+            <h3 data-i18n="home.step2Title">ادعُ الأعضاء</h3>
+            <p data-i18n="home.step2Text">شارك رمزًا من ستة أحرف أو رابط دعوة خاصًا.</p>
           </article>
           <article class="card step">
             <span class="step-num">3</span>
-            <h3>Confirm safety</h3>
-            <p>Tap “I'm Safe” and everyone sees your status in real time.</p>
+            <h3 data-i18n="home.step3Title">أكّد سلامتك</h3>
+            <p data-i18n="home.step3Text">اضغط "أنا بخير" ويرى الجميع حالتك فورًا.</p>
           </article>
         </div>
       </div>
@@ -92,14 +93,29 @@
 
     <section class="section section-alt" id="emergency">
       <div class="container">
-        <h2 class="section-title">Emergency numbers</h2>
-        <p class="section-sub">In a real emergency, contact emergency services directly first.</p>
+        <h2 class="section-title" data-i18n="home.emergencyTitle">أرقام الطوارئ</h2>
+        <p class="section-sub" data-i18n="home.emergencySub">في حالة الطوارئ الحقيقية، اتصل بخدمات الطوارئ مباشرة أولًا.</p>
         <div class="grid grid-5 emergency-grid">
-          <a class="card emergency-card" href="tel:180"><span class="emg-label">Fire Department</span><span class="emg-number">180</span></a>
-          <a class="card emergency-card" href="tel:123"><span class="emg-label">Ambulance</span><span class="emg-number">123</span></a>
-          <a class="card emergency-card" href="tel:122"><span class="emg-label">Police</span><span class="emg-number">122</span></a>
-          <a class="card emergency-card" href="tel:121"><span class="emg-label">Electricity Emergency</span><span class="emg-number">121</span></a>
-          <a class="card emergency-card" href="tel:129"><span class="emg-label">Gas Emergency</span><span class="emg-number">129</span></a>
+          <a class="card emergency-card" href="tel:180">
+            <span class="emg-label" data-i18n="emg.fire">المطافئ</span>
+            <span class="emg-number">180</span>
+          </a>
+          <a class="card emergency-card" href="tel:123">
+            <span class="emg-label" data-i18n="emg.ambulance">الإسعاف</span>
+            <span class="emg-number">123</span>
+          </a>
+          <a class="card emergency-card" href="tel:122">
+            <span class="emg-label" data-i18n="emg.police">الشرطة</span>
+            <span class="emg-number">122</span>
+          </a>
+          <a class="card emergency-card" href="tel:121">
+            <span class="emg-label" data-i18n="emg.electricity">كهرباء الطوارئ</span>
+            <span class="emg-number">121</span>
+          </a>
+          <a class="card emergency-card" href="tel:129">
+            <span class="emg-label" data-i18n="emg.gas">غاز الطوارئ</span>
+            <span class="emg-number">129</span>
+          </a>
         </div>
       </div>
     </section>
@@ -108,22 +124,23 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="/assets/images/logo.webp" alt="TAMN logo" class="brand-logo" />
+        <img src="/assets/images/logo.webp" alt="TAMN" class="brand-logo" />
         <span class="brand-name">TAMN</span>
-        <p>Private emergency check-ins for the people who matter.</p>
+        <p data-i18n="footer.tagline">طمأنة خاصة في الطوارئ لمن يهمونك.</p>
       </div>
       <nav class="footer-nav">
-        <a href="/">Home</a>
-        <a href="/create">Create a Group</a>
-        <a href="/join">Join a Group</a>
-        <a href="/login">Log in</a>
+        <a href="/" data-i18n="nav.home">الرئيسية</a>
+        <a href="/create" data-i18n="footer.create">إنشاء مجموعة</a>
+        <a href="/join" data-i18n="footer.join">الانضمام لمجموعة</a>
+        <a href="/login" data-i18n="nav.login">تسجيل الدخول</a>
       </nav>
     </div>
     <div class="container footer-bottom">
-      <p>© <span id="year"></span> TAMN. All rights reserved.</p>
+      <p>© <span id="year"></span> TAMN. <span data-i18n="footer.rights">جميع الحقوق محفوظة.</span></p>
     </div>
   </footer>
 
+  <script src="/assets/js/translations.js"></script>
   <script src="/assets/js/app.js"></script>
   <script src="/assets/js/auth.js"></script>
 </body>
