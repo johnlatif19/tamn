@@ -168,9 +168,11 @@
   function applyVisibility(isAuthed) {
     document.querySelectorAll("[data-auth-only]").forEach(function (el) {
       el.hidden = !isAuthed;
+      el.style.display = isAuthed ? "" : "none";
     });
     document.querySelectorAll("[data-guest-only]").forEach(function (el) {
       el.hidden = isAuthed;
+      el.style.display = isAuthed ? "none" : "";
     });
   }
 
@@ -283,6 +285,7 @@
     initMenu();
     initYear();
     initPasswordToggles();
+    applyVisibility(false);
     initFirebase();
   });
 })();
