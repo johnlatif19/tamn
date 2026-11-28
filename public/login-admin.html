@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Admin Login — TAMN</title>
+  <title data-i18n="adminLogin.title">دخول الأدمن — TAMN</title>
   <link rel="icon" href="/assets/images/logo.webp" />
   <link rel="stylesheet" href="/assets/css/style.css" />
 </head>
@@ -12,38 +12,40 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/">
-        <img src="/assets/images/logo.webp" alt="TAMN logo" class="brand-logo" />
+        <img src="/assets/images/logo.webp" alt="TAMN" class="brand-logo" />
         <span class="brand-name">TAMN</span>
       </a>
       <div class="header-actions">
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme"><span class="theme-icon">◐</span></button>
+        <button class="lang-toggle" id="langToggle" type="button" aria-label="تغيير اللغة">EN</button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="تبديل الوضع"><span class="theme-icon">◐</span></button>
       </div>
     </div>
   </header>
 
   <main class="auth-main">
     <div class="auth-card card">
-      <h1>Admin access</h1>
-      <p class="muted">Restricted area. Authorized personnel only.</p>
+      <h1 data-i18n="adminLogin.heading">دخول المسؤول</h1>
+      <p class="muted" data-i18n="adminLogin.sub">منطقة مقيدة. للمصرح لهم فقط.</p>
 
       <form id="adminLoginForm" novalidate>
         <div class="field">
-          <label for="adminUsername">Username</label>
+          <label for="adminUsername" data-i18n="adminLogin.username">اسم المستخدم</label>
           <input type="text" id="adminUsername" name="username" autocomplete="username" required />
         </div>
         <div class="field">
-          <label for="adminPassword">Password</label>
+          <label for="adminPassword" data-i18n="adminLogin.password">كلمة المرور</label>
           <div class="password-wrap">
             <input type="password" id="adminPassword" name="password" autocomplete="current-password" required />
-            <button type="button" class="pw-toggle" data-target="adminPassword" aria-label="Show password">Show</button>
+            <button type="button" class="pw-toggle" data-target="adminPassword" data-i18n="common.show" aria-label="إظهار كلمة المرور">إظهار</button>
           </div>
         </div>
         <div class="alert alert-error" id="adminLoginError" hidden></div>
-        <button class="btn btn-primary btn-block" type="submit" id="adminLoginSubmit">Sign in</button>
+        <button class="btn btn-primary btn-block" type="submit" id="adminLoginSubmit" data-i18n="adminLogin.submit">دخول</button>
       </form>
     </div>
   </main>
 
+  <script src="/assets/js/translations.js"></script>
   <script src="/assets/js/app.js"></script>
   <script src="/assets/js/admin.js"></script>
 </body>
