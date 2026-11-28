@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Log in — TAMN</title>
+  <title data-i18n="login.title">تسجيل الدخول — TAMN</title>
   <link rel="icon" href="/assets/images/logo.webp" />
   <link rel="stylesheet" href="/assets/css/style.css" />
 </head>
@@ -11,51 +11,56 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/">
-        <img src="/assets/images/logo.webp" alt="TAMN logo" class="brand-logo" />
+        <img src="/assets/images/logo.webp" alt="TAMN" class="brand-logo" />
         <span class="brand-name">TAMN</span>
       </a>
       <div class="header-actions">
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme"><span class="theme-icon">◐</span></button>
-        <a class="btn btn-ghost" href="/signup">Sign up</a>
+        <button class="lang-toggle" id="langToggle" type="button" aria-label="تغيير اللغة">EN</button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="تبديل الوضع"><span class="theme-icon">◐</span></button>
+        <a class="btn btn-ghost" href="/signup" data-i18n="nav.signup">إنشاء حساب</a>
       </div>
     </div>
   </header>
 
   <main class="auth-main">
     <div class="auth-card card">
-      <h1>Welcome back</h1>
-      <p class="muted">Log in to check on your groups.</p>
+      <h1 data-i18n="login.heading">مرحبًا بعودتك</h1>
+      <p class="muted" data-i18n="login.sub">سجّل الدخول للاطمئنان على مجموعاتك.</p>
 
       <div class="social-row">
-        <button class="btn btn-social" id="googleLogin" type="button">Continue with Google</button>
-        <button class="btn btn-social" id="appleLogin" type="button">Continue with Apple</button>
+        <button class="btn btn-social" id="googleLogin" type="button" data-i18n="login.google">المتابعة بـ Google</button>
+        <button class="btn btn-social" id="appleLogin" type="button" data-i18n="login.apple">المتابعة بـ Apple</button>
       </div>
-      <div class="divider"><span>or</span></div>
+      <div class="divider"><span data-i18n="common.or">أو</span></div>
 
       <form id="loginForm" novalidate>
         <div class="field">
-          <label for="loginEmail">Email</label>
+          <label for="loginEmail" data-i18n="login.email">البريد الإلكتروني</label>
           <input type="email" id="loginEmail" name="email" autocomplete="email" required />
         </div>
         <div class="field">
-          <label for="loginPassword">Password</label>
+          <label for="loginPassword" data-i18n="login.password">كلمة المرور</label>
           <div class="password-wrap">
             <input type="password" id="loginPassword" name="password" autocomplete="current-password" required />
-            <button type="button" class="pw-toggle" data-target="loginPassword" aria-label="Show password">Show</button>
+            <button type="button" class="pw-toggle" data-target="loginPassword" data-i18n="common.show" aria-label="إظهار كلمة المرور">إظهار</button>
           </div>
         </div>
         <div class="form-row">
-          <label class="checkbox"><input type="checkbox" id="rememberMe" /> Remember me</label>
-          <a href="#" id="forgotLink" class="link">Forgot password?</a>
+          <label class="checkbox"><input type="checkbox" id="rememberMe" /> <span data-i18n="login.remember">تذكرني</span></label>
+          <a href="#" id="forgotLink" class="link" data-i18n="login.forgot">نسيت كلمة المرور؟</a>
         </div>
         <div class="alert alert-error" id="loginError" hidden></div>
-        <button class="btn btn-primary btn-block" type="submit" id="loginSubmit">Log in</button>
+        <button class="btn btn-primary btn-block" type="submit" id="loginSubmit" data-i18n="login.submit">تسجيل الدخول</button>
       </form>
 
-      <p class="auth-foot">New to TAMN? <a href="/signup" class="link">Create an account</a></p>
+      <p class="auth-foot">
+        <span data-i18n="login.newHere">جديد على TAMN؟</span>
+        <a href="/signup" class="link" data-i18n="login.createAccount">إنشاء حساب</a>
+      </p>
     </div>
   </main>
 
+  <script src="/assets/js/translations.js"></script>
   <script src="/assets/js/app.js"></script>
   <script src="/assets/js/auth.js"></script>
 </body>
